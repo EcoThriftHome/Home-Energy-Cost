@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Energy Calculator — Know Exactly What You're Paying</title>
+<meta name="description" content="Free home energy calculators for appliances, heating & cooling, solar savings, water heating, lighting, and your overall energy score. Find out exactly what's costing you money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0b0f0e;
+  --bg2:      #111714;
+  --bg3:      #161d1a;
+  --bg4:      #1c2520;
+  --border:   #243028;
+  --border2:  #2e3d36;
+  --green:    #3ddc84;
+  --green2:   #2ab866;
+  --green-dim:#1a4a30;
+  --amber:    #f5a623;
+  --red:      #e05252;
+  --text:     #e8ede9;
+  --text2:    #8fa896;
+  --text3:    #546a5c;
+  --radius:   10px;
+  --font-head:'Barlow Condensed', sans-serif;
+  --font-body:'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.logo {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-icon { color: var(--green); font-size: 20px; }
+.logo-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text3);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.header-badge {
+  background: var(--green-dim);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #2a6644;
+}
+
+/* ── Hero ── */
+.hero {
+  padding: 64px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(61,220,132,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -.01em;
+  margin-bottom: 18px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--green);
+}
+.hero-sub {
+  color: var(--text2);
+  font-size: 16px;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat-val {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-top: 2px;
+}
+
+/* ── Tab Nav ── */
+.tab-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text3);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text2); }
+.tab-btn.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+.tab-btn .tab-icon { font-size: 15px; }
+
+/* ── Calculator Panel ── */
+.calc-panel { display: none; }
+.calc-panel.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
+
+.calc-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.calc-card-title {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 22px;
+}
+
+/* ── Form Elements ── */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 7px;
+  letter-spacing: .02em;
+}
+.field input[type=number],
+.field select {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field input[type=number]:focus,
+.field select:focus { border-color: var(--green); }
+.field input[type=number]::-webkit-inner-spin-button { opacity: .4; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.range-wrap { position: relative; }
+.field input[type=range] {
+  width: 100%;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.range-val {
+  position: absolute;
+  right: 0; top: -24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.calc-btn {
+  width: 100%;
+  background: var(--green);
+  color: #051a0d;
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+  margin-top: 6px;
+}
+.calc-btn:hover { background: #4ee891; }
+.calc-btn:active { transform: scale(.98); }
+
+/* ── Results ── */
+.results-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.results-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text3);
+}
+.results-empty-icon { font-size: 36px; margin-bottom: 12px; }
+.results-empty p { font-size: 13px; }
+
+.result-main {
+  text-align: center;
+  padding: 20px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.result-main-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+.result-main-val {
+  font-family: var(--font-head);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1;
+  animation: countUp .4s ease;
+}
+@keyframes countUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.result-main-unit { font-size: 18px; font-weight: 400; color: var(--text2); margin-left: 4px; }
+
+.result-rows { display: flex; flex-direction: column; gap: 12px; }
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--bg3);
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+.result-row-label { font-size: 13px; color: var(--text2); }
+.result-row-val { font-size: 14px; font-weight: 500; color: var(--text); }
+.result-row-val.green { color: var(--green); }
+.result-row-val.amber { color: var(--amber); }
+.result-row-val.red { color: var(--red); }
+
+.result-tip {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--green-dim);
+  border: 1px solid #2a6644;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #9fe8be;
+  line-height: 1.5;
+}
+.result-tip strong { color: var(--green); }
+
+/* ── Score Panel ── */
+.score-questions { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+.score-q { display: flex; flex-direction: column; gap: 6px; }
+.score-q label { font-size: 13px; color: var(--text2); font-weight: 400; }
+.score-q select {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color .2s;
+}
+.score-q select:focus { border-color: var(--green); }
+
+.score-display {
+  text-align: center;
+  padding: 28px 20px;
+}
+.score-ring-wrap { position: relative; display: inline-block; margin-bottom: 16px; }
+.score-ring { transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--bg4); stroke-width: 8; }
+.score-ring-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .6s ease, stroke .4s; }
+.score-number {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-head);
+  font-size: 36px;
+  font-weight: 800;
+}
+.score-grade {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  margin-bottom: 6px;
+}
+.score-desc { font-size: 13px; color: var(--text2); max-width: 260px; margin: 0 auto; }
+
+.score-tips { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.score-tip-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--bg3);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.score-tip-num {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  min-width: 20px;
+  padding-top: 1px;
+}
+.score-tip-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.score-tip-text strong { color: var(--text); }
+
+/* ── Lighting comparison bars ── */
+.bulb-comparison { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.bulb-row { display: flex; flex-direction: column; gap: 5px; }
+.bulb-row-header { display: flex; justify-content: space-between; font-size: 12px; }
+.bulb-name { color: var(--text2); }
+.bulb-cost { font-weight: 500; color: var(--text); }
+.bulb-bar-bg { height: 8px; background: var(--bg4); border-radius: 4px; overflow: hidden; }
+.bulb-bar-fill { height: 100%; border-radius: 4px; transition: width .5s ease; }
+
+/* ── Solar payback chart ── */
+.payback-chart { margin-top: 16px; }
+.payback-year-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.payback-year-label { color: var(--text3); width: 44px; flex-shrink: 0; }
+.payback-bar-bg { flex: 1; height: 6px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.payback-bar-fill { height: 100%; border-radius: 3px; transition: width .5s ease; }
+.payback-bar-fill.paid { background: var(--green); }
+.payback-bar-fill.savings { background: var(--amber); }
+.payback-year-val { color: var(--text2); width: 54px; text-align: right; flex-shrink: 0; }
+
+/* ── FAQ ── */
+.faq-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.faq-title {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+.faq-q {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.faq-q::after { content: '+'; color: var(--green); font-size: 20px; flex-shrink: 0; }
+.faq-item.open .faq-q::after { content: '−'; }
+.faq-a {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease, padding .3s;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-top: 12px; }
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 24px;
+  text-align: center;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-logo {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.footer-logo span { color: var(--green); }
+.footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
+.footer-links a { color: var(--text3); font-size: 12px; text-decoration: none; }
+.footer-links a:hover { color: var(--text2); }
+.footer-copy { color: var(--text3); font-size: 11px; margin-top: 16px; }
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">⚡</span>
+      <div>
+        <div>HomeEnergyCost</div>
+        <div class="logo-sub">.com — Free Calculator</div>
+      </div>
+    </a>
+    <div class="header-badge">100% Free · No Signup</div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-eyebrow">Home Energy Calculator Suite</div>
+  <h1>Find out exactly what<br>your home is <em>costing you</em></h1>
+  <p class="hero-sub">Six free calculators covering every major energy expense in your home. Enter your numbers, get your answer in seconds.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">6</div><div class="hero-stat-label">Calculators</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">$2,200</div><div class="hero-stat-label">Avg. annual savings found</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">Free</div><div class="hero-stat-label">Always, no signup</div></div>
+  </div>
+</section>
+
+<!-- Calculator Tabs -->
+<div class="tab-section">
+
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('appliance')" role="tab"><span class="tab-icon">🔌</span> Appliances</button>
+    <button class="tab-btn" onclick="switchTab('hvac')" role="tab"><span class="tab-icon">🌡️</span> Heating & Cooling</button>
+    <button class="tab-btn" onclick="switchTab('solar')" role="tab"><span class="tab-icon">☀️</span> Solar Savings</button>
+    <button class="tab-btn" onclick="switchTab('water')" role="tab"><span class="tab-icon">🚿</span> Water Heating</button>
+    <button class="tab-btn" onclick="switchTab('lighting')" role="tab"><span class="tab-icon">💡</span> Lighting</button>
+    <button class="tab-btn" onclick="switchTab('score')" role="tab"><span class="tab-icon">📊</span> Energy Score</button>
+  </nav>
+
+  <!-- ── TAB 1: APPLIANCES ── -->
+  <div class="calc-panel active" id="tab-appliance">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <div class="calc-card-title">Appliance Cost Calculator</div>
+        <div class="field">
+          <label>Appliance</label>
+          <select id="a-appliance" onchange="updateAppliance()">
+            <optgroup label="Kitchen">
+              <option value="1200">Refrigerator (full size)</option>
+              <option value="350">Refrigerator (mini)</option>
+              <option value="1200">Dishwasher</option>
+              <option value="1000">Microwave</option>
+              <option value="1500">Electric oven/range</option>
+              <option value="800">Coffee maker</option>
+              <option value="700">Toaster oven</option>
+            </optgroup>
+            <optgroup label="Laundry">
+              <option value="500">Washing machine (cold)</option>
+              <option value="900">Washing machine (hot)</option>
+              <option value="5000">Electric dryer</option>
+              <option value="300">Iron</option>
+            </optgroup>
+            <optgroup label="Climate">
+              <option value="1500">Window AC unit</option>
+              <option value="3500">Central AC (per ton)</option>
+              <option value="1500">Space heater</option>
+              <option value="700">Ceiling fan</option>
+              <option value="480">Dehumidifier</option>
+            </optgroup>
+            <optgroup label="Entertainment">
+              <option value="120">LED TV (55")</option>
+              <option value="350">Plasma TV (50")</option>
+              <option value="150">Desktop computer</option>
+              <option value="45">Laptop</option>
+              <option value="10">Phone charger</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="4500">Electric water heater</option>
+              <option value="1440">Pool pump</option>
+              <option value="1800">Hot tub</option>
+              <option value="200">Custom wattage ↓"></option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field" id="a-custom-wrap" style="display:none">
+          <label>Custom Wattage (W)</label>
+          <input type="number" id="a-custom-watts" value="200" min="1" max="20000">
+        </div>
+        <div class="field">
+          <label>Hours used per day</label>
+          <div class="range-wrap">
+            <span class="range-val" id="a-hours-val">4 hrs</span>
+            <input type="range" id="a-hours" min="0.25" max="24" step="0.25" value="4" oninput="document.getElementById('a-hours-val').textContent=this.value+' hrs'">
+          </div>
+        </div>
+        <div class="field">
+          <label>Days used per week</label>
+          <div class="range-wrap">
+            <span class="range-val" id="a-days-val">7 days</span>
+            <input type="range" id="a-days" min="1" max="7" step="1" value="7" oninput="document.getElementById('a-days-val').textContent=this.value+' days'">
+          </div>
+        </div>
+        <div class="field">
+          <label>Your electricity rate (¢/kWh)</label>
+          <input type="number" id="a-rate" value="13" min="1" max="60" step="0.1">
+          <small style="color:var(--text3);font-size:11px;margin-top:4px;display:block">US average is 13¢. Check your utility bill for exact rate.</small>
+        </div>
+        <button class="calc-btn" onclick="calcAppliance()">Calculate Cost →</button>
+      </div>
+      <div class="results-card" id="a-results">
+        <div class="results-empty">
+          <div class="results-empty-icon">🔌</div>
+          <p>Fill in the details and hit Calculate to see your appliance cost breakdown.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 2: HVAC ── -->
+  <div class="calc-panel" id="tab-hvac">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <div class="calc-card-title">Heating & Cooling Calculator</div>
+        <div class="field">
+          <label>System type</label>
+          <select id="h-system">
+            <option value="central_ac">Central Air Conditioning</option>
+            <option value="heat_pump">Heat Pump (cooling)</option>
+            <option value="furnace_gas">Gas Furnace</option>
+            <option value="furnace_elec">Electric Furnace</option>
+            <option value="window_ac">Window AC Units</option>
+            <option value="boiler">Hot Water Boiler</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Home size (sq ft)</label>
+            <input type="number" id="h-sqft" value="1800" min="200" max="10000">
+          </div>
+          <div class="field">
+            <label>System age (years)</label>
+            <input type="number" id="h-age" value="8" min="0" max="40">
+          </div>
+        </div>
+        <div class="field">
+          <label>Hours run per day (avg season)</label>
+          <div class="range-wrap">
+            <span class="range-val" id="h-hours-val">8 hrs</span>
+            <input type="range" id="h-hours" min="1" max="24" value="8" oninput="document.getElementById('h-hours-val').textContent=this.value+' hrs'">
+          </div>
+        </div>
+        <div class="field">
+          <label>Season length (months)</label>
+          <div class="range-wrap">
+            <span class="range-val" id="h-months-val">4 mo</span>
+            <input type="range" id="h-months" min="1" max="12" value="4" oninput="document.getElementById('h-months-val').textContent=this.value+' mo'">
+          </div>
+        </div>
+        <div class="field">
+          <label>Your electricity rate (¢/kWh)</label>
+          <input type="number" id="h-rate" value="13" min="1" max="60" step="0.1">
+        </div>
+        <button class="calc-btn" onclick="calcHVAC()">Calculate Cost →</button>
+      </div>
+      <div class="results-card" id="h-results">
+        <div class="results-empty">
+          <div class="results-empty-icon">🌡️</div>
+          <p>Enter your heating or cooling details to see your seasonal and annual costs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 3: SOLAR ── -->
+  <div class="calc-panel" id="tab-solar">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <div class="calc-card-title">Solar Savings Calculator</div>
+        <div class="field">
+          <label>Monthly electricity bill ($)</label>
+          <input type="number" id="s-bill" value="150" min="10" max="2000">
+        </div>
+        <div class="field">
+          <label>Your state / sun hours per day</label>
+          <select id="s-sun">
+            <option value="6.0">Arizona / California (6.0 hrs)</option>
+            <option value="5.5">Texas / Nevada / Florida (5.5 hrs)</option>
+            <option value="5.0" selected>Southeast / Mid-Atlantic (5.0 hrs)</option>
+            <option value="4.5">Midwest / Mountain (4.5 hrs)</option>
+            <option value="4.0">Northwest / Northeast (4.0 hrs)</option>
+            <option value="3.5">Alaska / Pacific NW (3.5 hrs)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Usable roof space (sq ft)</label>
+          <input type="number" id="s-roof" value="400" min="50" max="5000">
+        </div>
+        <div class="field">
+          <label>Your electricity rate (¢/kWh)</label>
+          <input type="number" id="s-rate" value="13" min="1" max="60" step="0.1">
+        </div>
+        <div class="field">
+          <label>Federal tax credit eligible?</label>
+          <select id="s-credit">
+            <option value="0.30">Yes — claim 30% federal credit</option>
+            <option value="0">No / not sure</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcSolar()">Calculate Solar Savings →</button>
+      </div>
+      <div class="results-card" id="s-results">
+        <div class="results-empty">
+          <div class="results-empty-icon">☀️</div>
+          <p>Enter your bill and roof details to see your estimated solar savings and payback period.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 4: WATER HEATING ── -->
+  <div class="calc-panel" id="tab-water">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <div class="calc-card-title">Water Heating Calculator</div>
+        <div class="field">
+          <label>Water heater type</label>
+          <select id="w-type">
+            <option value="elec_tank">Electric Tank (standard)</option>
+            <option value="gas_tank">Gas Tank (standard)</option>
+            <option value="elec_tankless">Electric Tankless</option>
+            <option value="gas_tankless">Gas Tankless</option>
+            <option value="heat_pump_wh">Heat Pump Water Heater</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Number of people in household</label>
+          <div class="range-wrap">
+            <span class="range-val" id="w-people-val">3 people</span>
+            <input type="range" id="w-people" min="1" max="8" value="3" oninput="document.getElementById('w-people-val').textContent=this.value+' people'">
+          </div>
+        </div>
+        <div class="field">
+          <label>Average shower length (minutes)</label>
+          <div class="range-wrap">
+            <span class="range-val" id="w-shower-val">8 min</span>
+            <input type="range" id="w-shower" min="3" max="30" value="8" oninput="document.getElementById('w-shower-val').textContent=this.value+' min'">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Electricity rate (¢/kWh)</label>
+            <input type="number" id="w-erate" value="13" min="1" max="60" step="0.1">
+          </div>
+          <div class="field">
+            <label>Gas rate ($/therm)</label>
+            <input type="number" id="w-grate" value="1.20" min="0.1" max="10" step="0.01">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcWater()">Calculate Water Heating Cost →</button>
+      </div>
+      <div class="results-card" id="w-results">
+        <div class="results-empty">
+          <div class="results-empty-icon">🚿</div>
+          <p>Enter your household details to see your water heating costs and compare alternatives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 5: LIGHTING ── -->
+  <div class="calc-panel" id="tab-lighting">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <div class="calc-card-title">Lighting Cost Calculator</div>
+        <div class="field">
+          <label>Number of light bulbs in your home</label>
+          <div class="range-wrap">
+            <span class="range-val" id="l-bulbs-val">25 bulbs</span>
+            <input type="range" id="l-bulbs" min="1" max="100" value="25" oninput="document.getElementById('l-bulbs-val').textContent=this.value+' bulbs'">
+          </div>
+        </div>
+        <div class="field">
+          <label>Average hours on per day (per bulb)</label>
+          <div class="range-wrap">
+            <span class="range-val" id="l-hours-val">5 hrs</span>
+            <input type="range" id="l-hours" min="1" max="24" value="5" oninput="document.getElementById('l-hours-val').textContent=this.value+' hrs'">
+          </div>
+        </div>
+        <div class="field">
+          <label>What bulbs do you currently have?</label>
+          <select id="l-current">
+            <option value="60">Incandescent (60W equivalent)</option>
+            <option value="15">CFL (15W)</option>
+            <option value="10" selected>LED (10W)</option>
+            <option value="8">LED (8W — efficient)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Your electricity rate (¢/kWh)</label>
+          <input type="number" id="l-rate" value="13" min="1" max="60" step="0.1">
+        </div>
+        <button class="calc-btn" onclick="calcLighting()">Compare Bulb Costs →</button>
+      </div>
+      <div class="results-card" id="l-results">
+        <div class="results-empty">
+          <div class="results-empty-icon">💡</div>
+          <p>Enter your lighting details to compare the annual cost of different bulb types.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 6: ENERGY SCORE ── -->
+  <div class="calc-panel" id="tab-score">
+    <div class="calc-grid">
+      <div class="calc-card">
+        <div class="calc-card-title">Home Energy Score</div>
+        <div class="score-questions">
+          <div class="score-q">
+            <label>Home age / insulation quality</label>
+            <select id="q1">
+              <option value="5">Built after 2000 — well insulated</option>
+              <option value="10" selected>Built 1980–2000 — average insulation</option>
+              <option value="20">Built before 1980 — poor insulation</option>
+              <option value="30">Old home, no upgrades — very drafty</option>
+            </select>
+          </div>
+          <div class="score-q">
+            <label>Thermostat type</label>
+            <select id="q2">
+              <option value="0">Smart/programmable thermostat</option>
+              <option value="10" selected>Manual thermostat</option>
+              <option value="5">Programmable but not set up</option>
+            </select>
+          </div>
+          <div class="score-q">
+            <label>Water heater type</label>
+            <select id="q3">
+              <option value="0">Heat pump water heater</option>
+              <option value="5">Tankless (gas or electric)</option>
+              <option value="15" selected>Standard tank (electric)</option>
+              <option value="10">Standard tank (gas)</option>
+            </select>
+          </div>
+          <div class="score-q">
+            <label>Lighting</label>
+            <select id="q4">
+              <option value="0">All LED</option>
+              <option value="8" selected>Mostly LED, some CFL</option>
+              <option value="18">Mix of LED and incandescent</option>
+              <option value="30">Mostly incandescent</option>
+            </select>
+          </div>
+          <div class="score-q">
+            <label>Windows</label>
+            <select id="q5">
+              <option value="0">Double or triple pane — all sealed</option>
+              <option value="8" selected>Double pane — some drafts</option>
+              <option value="18">Single pane or older windows</option>
+            </select>
+          </div>
+          <div class="score-q">
+            <label>Air sealing (drafts around doors/outlets)</label>
+            <select id="q6">
+              <option value="0">No drafts — professionally sealed</option>
+              <option value="8" selected>Minor drafts — mostly sealed</option>
+              <option value="18">Noticeable drafts around doors/outlets</option>
+              <option value="28">Very drafty throughout</option>
+            </select>
+          </div>
+          <div class="score-q">
+            <label>HVAC system age</label>
+            <select id="q7">
+              <option value="0">Under 5 years old</option>
+              <option value="8" selected>5–15 years old</option>
+              <option value="18">Over 15 years old</option>
+              <option value="25">Over 20 years old — no maintenance</option>
+            </select>
+          </div>
+          <div class="score-q">
+            <label>Solar panels installed?</label>
+            <select id="q8">
+              <option value="-15">Yes — cover most of my usage</option>
+              <option value="-5">Yes — partial coverage</option>
+              <option value="0" selected>No solar</option>
+            </select>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcScore()">Get My Energy Score →</button>
+      </div>
+      <div class="results-card" id="sc-results">
+        <div class="results-empty">
+          <div class="results-empty-icon">📊</div>
+          <p>Answer the questions to get your home's energy efficiency score and top savings opportunities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /tab-section -->
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-title">Common Questions</div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How do I find my electricity rate?</div>
+    <div class="faq-a">Your electricity rate (in cents per kWh) is on your monthly utility bill. Look for "rate," "price per kWh," or divide your total bill amount by total kWh used. The US average is about 13¢/kWh but it ranges from 10¢ in the south to 25¢+ in Hawaii and parts of the northeast.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How accurate are these calculators?</div>
+    <div class="faq-a">These calculators use standard wattage figures from the US DOE and EPA ENERGY STAR database. Real-world costs vary based on your specific appliance model, usage patterns, and local rates. Treat results as close estimates — accurate enough to prioritize where to focus your energy savings efforts.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What's a good home energy score?</div>
+    <div class="faq-a">Our scoring system mirrors the DOE's Home Energy Score. A score of 1–3 means significant savings potential (most homes). 4–6 is average efficiency. 7–9 is above average. 10 is a highly efficient home. Most American homes score between 3 and 6.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is solar worth it for my home?</div>
+    <div class="faq-a">Solar is generally worth it if you own your home, have a south or west-facing roof with minimal shade, and a monthly bill over $100. The federal 30% tax credit significantly shortens payback periods. Most solar installs pay back in 6–10 years and have 25-year lifespans, meaning 15+ years of free electricity.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What's the single biggest energy waste in most homes?</div>
+    <div class="faq-a">Heating and cooling accounts for roughly 43% of the average home's energy bill — more than all other uses combined. After HVAC, water heating (18%) and appliances/lighting (30%) round out the biggest categories. Addressing HVAC efficiency, insulation, and air sealing delivers the largest dollar savings.</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">⚡ <span>Home</span>EnergyCost<span>.com</span></div>
+    <p style="color:var(--text3);font-size:12px;margin-top:6px;">Free home energy calculators. No signup, no ads, no nonsense.</p>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Privacy Policy</a>
+      <a href="https://ecothrifthome.com" target="_blank">EcoThrift Home Blog</a>
+    </div>
+    <p class="footer-copy">© 2026 HomeEnergyCost.com · Calculations based on US DOE & ENERGY STAR data</p>
+  </div>
+</footer>
+
+<script>
+// ── Tab switching ──
+function switchTab(name) {
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── Appliance tab ──
+function updateAppliance() {
+  const sel = document.getElementById('a-appliance');
+  const customWrap = document.getElementById('a-custom-wrap');
+  customWrap.style.display = sel.value === '200' && sel.options[sel.selectedIndex].text.includes('Custom') ? 'block' : 'none';
+}
+
+function calcAppliance() {
+  const sel = document.getElementById('a-appliance');
+  let watts = parseFloat(sel.value);
+  if (sel.options[sel.selectedIndex].text.includes('Custom')) {
+    watts = parseFloat(document.getElementById('a-custom-watts').value) || 200;
+  }
+  const hours = parseFloat(document.getElementById('a-hours').value);
+  const days = parseFloat(document.getElementById('a-days').value);
+  const rate = parseFloat(document.getElementById('a-rate').value) / 100;
+
+  const kwhPerDay = (watts / 1000) * hours;
+  const kwhPerWeek = kwhPerDay * days;
+  const kwhPerMonth = kwhPerWeek * 4.33;
+  const kwhPerYear = kwhPerWeek * 52;
+
+  const costDay = kwhPerDay * rate * (days/7);
+  const costMonth = kwhPerMonth * rate;
+  const costYear = kwhPerYear * rate;
+
+  const appName = sel.options[sel.selectedIndex].text;
+
+  let tip = '';
+  if (watts > 3000) tip = `<strong>High-draw appliance:</strong> At ${watts}W, this is one of your biggest energy users. Consider running it during off-peak hours if your utility offers time-of-use pricing.`;
+  else if (watts > 1000) tip = `<strong>Moderate usage:</strong> This appliance uses ${watts}W. Reducing daily use by 1 hour saves $${(rate * watts/1000 * 365).toFixed(0)}/year.`;
+  else tip = `<strong>Low draw appliance:</strong> At ${watts}W this is relatively efficient. Focus bigger savings efforts on high-draw appliances like AC, dryers, and water heaters.`;
+
+  document.getElementById('a-results').innerHTML = `
+    <div class="calc-card-title">Results — ${appName}</div>
+    <div class="result-main">
+      <div class="result-main-label">Annual Cost</div>
+      <div class="result-main-val">$${costYear.toFixed(0)}<span class="result-main-unit">/yr</span></div>
+    </div>
+    <div class="result-rows">
+      <div class="result-row"><span class="result-row-label">Daily cost</span><span class="result-row-val">$${costDay.toFixed(3)}</span></div>
+      <div class="result-row"><span class="result-row-label">Monthly cost</span><span class="result-row-val amber">$${costMonth.toFixed(2)}/mo</span></div>
+      <div class="result-row"><span class="result-row-label">Annual cost</span><span class="result-row-val red">$${costYear.toFixed(2)}/yr</span></div>
+      <div class="result-row"><span class="result-row-label">kWh used per month</span><span class="result-row-val">${kwhPerMonth.toFixed(1)} kWh</span></div>
+      <div class="result-row"><span class="result-row-label">Wattage</span><span class="result-row-val">${watts}W</span></div>
+    </div>
+    <div class="result-tip">${tip}</div>
+  `;
+}
+
+// ── HVAC tab ──
+function calcHVAC() {
+  const system = document.getElementById('h-system').value;
+  const sqft = parseFloat(document.getElementById('h-sqft').value);
+  const age = parseFloat(document.getElementById('h-age').value);
+  const hours = parseFloat(document.getElementById('h-hours').value);
+  const months = parseFloat(document.getElementById('h-months').value);
+  const rate = parseFloat(document.getElementById('h-rate').value) / 100;
+
+  // Watts per sq ft estimates by system + efficiency penalty for age
+  const systemData = {
+    central_ac:   { wPerSqft: 0.55, unit: 'electric', label: 'Central AC', seer: 14 },
+    heat_pump:    { wPerSqft: 0.40, unit: 'electric', label: 'Heat Pump',  seer: 16 },
+    furnace_gas:  { wPerSqft: 0.08, unit: 'gas',      label: 'Gas Furnace', seer: 0 },
+    furnace_elec: { wPerSqft: 0.55, unit: 'electric', label: 'Electric Furnace', seer: 0 },
+    window_ac:    { wPerSqft: 0.65, unit: 'electric', label: 'Window AC Units', seer: 10 },
+    boiler:       { wPerSqft: 0.10, unit: 'gas',      label: 'Hot Water Boiler', seer: 0 },
+  };
+
+  const sys = systemData[system];
+  const agePenalty = 1 + Math.max(0, (age - 10)) * 0.015; // 1.5% efficiency loss per year after 10
+  const watts = sqft * sys.wPerSqft * agePenalty * 1000;
+  const kwhPerSeason = (watts / 1000) * hours * (months * 30);
+  const costPerSeason = sys.unit === 'electric' ? kwhPerSeason * rate : kwhPerSeason * 0.035 * 1.20;
+  const costPerMonth = costPerSeason / months;
+  const costPerYear = costPerSeason;
+
+  // Upgrade savings estimate
+  const upgradeSavings = age > 15 ? costPerYear * 0.30 : age > 10 ? costPerYear * 0.18 : costPerYear * 0.05;
+  const ageTip = age > 15
+    ? `<strong>Replacement alert:</strong> A ${age}-year-old system is operating at significantly reduced efficiency. Upgrading to a modern unit could save ~$${upgradeSavings.toFixed(0)}/year.`
+    : age > 10
+    ? `<strong>Aging system:</strong> At ${age} years old, schedule a tune-up. Proper maintenance can restore 10–15% efficiency. Estimated savings from upgrade: $${upgradeSavings.toFixed(0)}/year.`
+    : `<strong>Good shape:</strong> Your system is relatively young. Keep up annual maintenance to maintain efficiency. Set your thermostat 7–10°F back for 8 hrs/day to save up to 10%.`;
+
+  document.getElementById('h-results').innerHTML = `
+    <div class="calc-card-title">Results — ${sys.label}</div>
+    <div class="result-main">
+      <div class="result-main-label">Seasonal Cost</div>
+      <div class="result-main-val">$${costPerSeason.toFixed(0)}<span class="result-main-unit">/season</span></div>
+    </div>
+    <div class="result-rows">
+      <div class="result-row"><span class="result-row-label">Monthly cost (in-season)</span><span class="result-row-val amber">$${costPerMonth.toFixed(0)}/mo</span></div>
+      <div class="result-row"><span class="result-row-label">Full season cost</span><span class="result-row-val red">$${costPerSeason.toFixed(0)}</span></div>
+      <div class="result-row"><span class="result-row-label">Est. kWh per season</span><span class="result-row-val">${kwhPerSeason.toFixed(0)} kWh</span></div>
+      <div class="result-row"><span class="result-row-label">System age penalty</span><span class="result-row-val ${age > 15 ? 'red' : age > 10 ? 'amber' : 'green'}">${age > 15 ? '+' + ((agePenalty-1)*100).toFixed(0) + '% cost from age' : age > 10 ? 'Minor efficiency loss' : 'No penalty'}</span></div>
+      ${upgradeSavings > 50 ? `<div class="result-row"><span class="result-row-label">Potential upgrade savings</span><span class="result-row-val green">$${upgradeSavings.toFixed(0)}/yr</span></div>` : ''}
+    </div>
+    <div class="result-tip">${ageTip}</div>
+  `;
+}
+
+// ── Solar tab ──
+function calcSolar() {
+  const bill = parseFloat(document.getElementById('s-bill').value);
+  const sunHours = parseFloat(document.getElementById('s-sun').value);
+  const roofSqft = parseFloat(document.getElementById('s-roof').value);
+  const rate = parseFloat(document.getElementById('s-rate').value) / 100;
+  const creditPct = parseFloat(document.getElementById('s-credit').value);
+
+  // System sizing
+  const kwhPerMonth = bill / rate;
+  const kwhPerYear = kwhPerMonth * 12;
+  const systemKw = kwhPerYear / (sunHours * 365); // kW needed
+  const panelsNeeded = Math.ceil(systemKw / 0.4); // 400W panels
+  const sqftNeeded = panelsNeeded * 17.5; // ~17.5 sqft per panel
+  const actualPanels = Math.min(panelsNeeded, Math.floor(roofSqft / 17.5));
+  const coveragePct = Math.min(100, (actualPanels / panelsNeeded) * 100);
+
+  // Cost & savings
+  const systemCostPerKw = 3000; // avg installed cost per kW
+  const actualKw = actualPanels * 0.4;
+  const grossCost = actualKw * systemCostPerKw;
+  const netCost = grossCost * (1 - creditPct);
+  const annualProduction = actualKw * sunHours * 365 * 0.8; // 80% efficiency factor
+  const annualSavings = annualProduction * rate;
+  const monthlySavings = annualSavings / 12;
+  const paybackYears = netCost / annualSavings;
+  const lifetime25yr = (annualSavings * 25) - netCost;
+
+  // Payback chart data
+  let chartHTML = '<div class="payback-chart">';
+  for (let yr = 1; yr <= Math.min(12, Math.ceil(paybackYears) + 2); yr++) {
+    const paid = Math.min(yr * annualSavings, netCost);
+    const paidPct = (paid / netCost) * 100;
+    const isPaid = yr * annualSavings >= netCost;
+    chartHTML += `
+      <div class="payback-year-row">
+        <div class="payback-year-label">Year ${yr}</div>
+        <div class="payback-bar-bg"><div class="payback-bar-fill ${isPaid ? 'savings' : 'paid'}" style="width:${Math.min(100,paidPct)}%"></div></div>
+        <div class="payback-year-val">${isPaid ? '+$' + ((yr * annualSavings - netCost)).toFixed(0) : '-$' + (netCost - yr * annualSavings).toFixed(0)}</div>
+      </div>`;
+  }
+  chartHTML += '</div>';
+
+  document.getElementById('s-results').innerHTML = `
+    <div class="calc-card-title">Solar Analysis</div>
+    <div class="result-main">
+      <div class="result-main-label">Annual Savings</div>
+      <div class="result-main-val">$${annualSavings.toFixed(0)}<span class="result-main-unit">/yr</span></div>
+    </div>
+    <div class="result-rows">
+      <div class="result-row"><span class="result-row-label">Monthly bill reduction</span><span class="result-row-val green">-$${monthlySavings.toFixed(0)}/mo</span></div>
+      <div class="result-row"><span class="result-row-label">System size needed</span><span class="result-row-val">${systemKw.toFixed(1)} kW (${panelsNeeded} panels)</span></div>
+      <div class="result-row"><span class="result-row-label">Roof coverage</span><span class="result-row-val ${coveragePct < 80 ? 'amber' : 'green'}">${coveragePct.toFixed(0)}% of needs covered</span></div>
+      <div class="result-row"><span class="result-row-label">Gross system cost</span><span class="result-row-val">$${grossCost.toLocaleString()}</span></div>
+      ${creditPct > 0 ? `<div class="result-row"><span class="result-row-label">After 30% tax credit</span><span class="result-row-val green">$${netCost.toLocaleString()}</span></div>` : ''}
+      <div class="result-row"><span class="result-row-label">Payback period</span><span class="result-row-val ${paybackYears < 8 ? 'green' : paybackYears < 12 ? 'amber' : 'red'}">${paybackYears.toFixed(1)} years</span></div>
+      <div class="result-row"><span class="result-row-label">25-year net gain</span><span class="result-row-val green">$${lifetime25yr.toLocaleString(undefined,{maximumFractionDigits:0})}</span></div>
+    </div>
+    <div style="margin-top:14px;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Payback progress</div>
+    ${chartHTML}
+    <div class="result-tip"><strong>Note:</strong> Estimates based on $${(systemCostPerKw).toLocaleString()}/kW installed cost. Get 3 quotes from local installers — prices vary 20–40% by region.</div>
+  `;
+}
+
+// ── Water Heating tab ──
+function calcWater() {
+  const type = document.getElementById('w-type').value;
+  const people = parseInt(document.getElementById('w-people').value);
+  const shower = parseInt(document.getElementById('w-shower').value);
+  const erate = parseFloat(document.getElementById('w-erate').value) / 100;
+  const grate = parseFloat(document.getElementById('w-grate').value);
+
+  // Gallons per day estimate
+  const gallonsPerPersonPerDay = 20 + (shower - 8) * 2;
+  const totalGallonsPerDay = gallonsPerPersonPerDay * people;
+  const kwhPerGallon = 0.105; // energy to heat 1 gal from 60°F to 120°F
+
+  const systemData = {
+    elec_tank:      { ef: 0.92, fuel: 'elec',  label: 'Electric Tank',        standbyPct: 0.15 },
+    gas_tank:       { ef: 0.60, fuel: 'gas',   label: 'Gas Tank',             standbyPct: 0.12 },
+    elec_tankless:  { ef: 0.99, fuel: 'elec',  label: 'Electric Tankless',    standbyPct: 0 },
+    gas_tankless:   { ef: 0.87, fuel: 'gas',   label: 'Gas Tankless',         standbyPct: 0 },
+    heat_pump_wh:   { ef: 3.50, fuel: 'elec',  label: 'Heat Pump Water Heater', standbyPct: 0 },
+  };
+
+  const sys = systemData[type];
+  const baseKwh = totalGallonsPerDay * kwhPerGallon * 365;
+  let annualCost;
+  if (sys.fuel === 'elec') {
+    const kwhNeeded = baseKwh / (sys.ef > 1 ? sys.ef : sys.ef);
+    annualCost = kwhNeeded * erate * (1 + sys.standbyPct);
+  } else {
+    const thermsNeeded = (baseKwh * 0.03412) / sys.ef;
+    annualCost = thermsNeeded * grate * (1 + sys.standbyPct);
+  }
+
+  // Compare all systems
+  const comparisons = [
+    { key: 'heat_pump_wh', label: 'Heat Pump WH' },
+    { key: 'gas_tankless',  label: 'Gas Tankless' },
+    { key: 'gas_tank',      label: 'Gas Tank' },
+    { key: 'elec_tankless', label: 'Electric Tankless' },
+    { key: 'elec_tank',     label: 'Electric Tank' },
+  ];
+
+  const compRows = comparisons.map(c => {
+    const cs = systemData[c.key];
+    let cc;
+    if (cs.fuel === 'elec') {
+      cc = (baseKwh / cs.ef) * erate * (1 + cs.standbyPct);
+    } else {
+      cc = ((baseKwh * 0.03412) / cs.ef) * grate * (1 + cs.standbyPct);
+    }
+    const savings = annualCost - cc;
+    const isCurrentSystem = c.key === type;
+    return `<div class="result-row">
+      <span class="result-row-label">${c.label}${isCurrentSystem ? ' ← you' : ''}</span>
+      <span class="result-row-val ${isCurrentSystem ? '' : savings > 0 ? 'green' : 'red'}">
+        $${Math.round(cc)}/yr${!isCurrentSystem && savings > 0 ? ' (save $' + Math.round(savings) + ')' : ''}
+      </span>
+    </div>`;
+  }).join('');
+
+  const hpSavings = annualCost - (baseKwh / 3.50) * erate;
+
+  document.getElementById('w-results').innerHTML = `
+    <div class="calc-card-title">Results — ${sys.label}</div>
+    <div class="result-main">
+      <div class="result-main-label">Your Annual Water Heating Cost</div>
+      <div class="result-main-val">$${Math.round(annualCost)}<span class="result-main-unit">/yr</span></div>
+    </div>
+    <div style="margin-top:16px;margin-bottom:8px;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em">Compare all system types</div>
+    <div class="result-rows">${compRows}</div>
+    ${hpSavings > 50 && type !== 'heat_pump_wh' ? `<div class="result-tip"><strong>Best upgrade:</strong> Switching to a heat pump water heater could save you ~$${Math.round(hpSavings)}/year. They qualify for a $600 federal tax credit and typically pay back in 3–5 years.</div>` : ''}
+  `;
+}
+
+// ── Lighting tab ──
+function calcLighting() {
+  const bulbs = parseInt(document.getElementById('l-bulbs').value);
+  const hours = parseInt(document.getElementById('l-hours').value);
+  const currentW = parseInt(document.getElementById('l-current').value);
+  const rate = parseFloat(document.getElementById('l-rate').value) / 100;
+
+  const types = [
+    { name: 'Incandescent', watts: 60, lifeHours: 1200,  bulbCost: 1.0,  color: '#e05252' },
+    { name: 'CFL',          watts: 15, lifeHours: 10000, bulbCost: 3.0,  color: '#f5a623' },
+    { name: 'LED (10W)',     watts: 10, lifeHours: 25000, bulbCost: 3.5,  color: '#3ddc84' },
+    { name: 'LED (8W)',      watts: 8,  lifeHours: 25000, bulbCost: 4.0,  color: '#2ab866' },
+  ];
+
+  const hoursPerYear = hours * 365;
+  const maxCost = types[0].watts / 1000 * hoursPerYear * bulbs * rate + (hoursPerYear / types[0].lifeHours) * bulbs * types[0].bulbCost;
+
+  const compHTML = types.map(t => {
+    const energyCost = (t.watts / 1000) * hoursPerYear * bulbs * rate;
+    const replacements = hoursPerYear / t.lifeHours;
+    const bulbCostAnnual = replacements * bulbs * t.bulbCost;
+    const totalAnnual = energyCost + bulbCostAnnual;
+    const barWidth = (totalAnnual / maxCost) * 100;
+    const isCurrent = t.watts === currentW;
+    return `
+      <div class="bulb-row">
+        <div class="bulb-row-header">
+          <span class="bulb-name">${t.name}${isCurrent ? ' ← current' : ''}</span>
+          <span class="bulb-cost">$${totalAnnual.toFixed(0)}/yr</span>
+        </div>
+        <div class="bulb-bar-bg">
+          <div class="bulb-bar-fill" style="width:${barWidth}%;background:${t.color}"></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const currentCost = (() => {
+    const t = types.find(t => t.watts === currentW) || types[2];
+    const hy = hours * 365;
+    return (t.watts / 1000) * hy * bulbs * rate + (hy / t.lifeHours) * bulbs * t.bulbCost;
+  })();
+  const ledCost = (() => {
+    const t = types[2];
+    const hy = hours * 365;
+    return (t.watts / 1000) * hy * bulbs * rate + (hy / t.lifeHours) * bulbs * t.bulbCost;
+  })();
+  const savings = currentCost - ledCost;
+
+  document.getElementById('l-results').innerHTML = `
+    <div class="calc-card-title">Annual Cost — ${bulbs} bulbs, ${hours} hrs/day</div>
+    <div class="result-main">
+      <div class="result-main-label">Your Current Annual Cost</div>
+      <div class="result-main-val">$${currentCost.toFixed(0)}<span class="result-main-unit">/yr</span></div>
+    </div>
+    <div style="margin-top:16px;margin-bottom:12px;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em">All bulb types compared</div>
+    <div class="bulb-comparison">${compHTML}</div>
+    ${savings > 5 ? `<div class="result-tip" style="margin-top:16px"><strong>Switching to LED saves $${savings.toFixed(0)}/year.</strong> At ~$3.50/bulb, ${bulbs} LEDs cost $${(bulbs * 3.5).toFixed(0)} upfront and pay back in ${((bulbs * 3.5) / savings * 12).toFixed(0)} months.</div>` : `<div class="result-tip" style="margin-top:16px"><strong>Great choice!</strong> You're already using efficient bulbs. Your lighting costs are near-optimal.</div>`}
+  `;
+}
+
+// ── Energy Score tab ──
+function calcScore() {
+  const q1 = parseInt(document.getElementById('q1').value);
+  const q2 = parseInt(document.getElementById('q2').value);
+  const q3 = parseInt(document.getElementById('q3').value);
+  const q4 = parseInt(document.getElementById('q4').value);
+  const q5 = parseInt(document.getElementById('q5').value);
+  const q6 = parseInt(document.getElementById('q6').value);
+  const q7 = parseInt(document.getElementById('q7').value);
+  const q8 = parseInt(document.getElementById('q8').value);
+
+  const penalty = q1 + q2 + q3 + q4 + q5 + q6 + q7 + q8;
+  // Max penalty is ~150, min is -15
+  const rawScore = Math.max(1, Math.min(10, 10 - (penalty / 17)));
+  const score = Math.round(rawScore * 10) / 10;
+  const scoreInt = Math.round(score);
+
+  const grades = [
+    { min: 8.5, grade: 'Excellent', color: '#3ddc84', desc: 'Your home is highly efficient. Focus on maintaining what you have.' },
+    { min: 6.5, grade: 'Good',      color: '#2ab866', desc: 'Above average efficiency. A few targeted upgrades could push you to excellent.' },
+    { min: 4.5, grade: 'Average',   color: '#f5a623', desc: 'Typical American home. Meaningful savings available with focused upgrades.' },
+    { min: 2.5, grade: 'Poor',      color: '#e09a30', desc: 'Below average efficiency. Significant savings potential — start with the tips below.' },
+    { min: 0,   grade: 'Critical',  color: '#e05252', desc: 'High energy waste. Addressing these issues could cut your bill by 30–50%.' },
+  ];
+  const gradeData = grades.find(g => score >= g.min) || grades[4];
+
+  // Build tips based on answers
+  const tips = [];
+  const scores = [
+    { val: q6, threshold: 8, tip: '<strong>Air seal your home</strong> — Foam gaskets behind outlet covers and weatherstripping around doors costs under $50 and saves $100–$300/year.' },
+    { val: q1, threshold: 10, tip: '<strong>Add attic insulation</strong> — Bringing attic insulation to R-38 is the highest-ROI home improvement for energy, often saving 15–25% on heating/cooling.' },
+    { val: q2, threshold: 5, tip: '<strong>Install a smart thermostat</strong> — A Nest or Ecobee pays back in 3–6 months and saves $180/year on average with zero behavior change.' },
+    { val: q4, threshold: 8, tip: '<strong>Switch all bulbs to LED</strong> — At $3–4/bulb, switching 20 bulbs saves ~$150/year and pays back in under a year.' },
+    { val: q7, threshold: 15, tip: '<strong>Service or replace your HVAC</strong> — A system over 15 years old operates at 60–70% of original efficiency. A new unit pays back in 6–9 years.' },
+    { val: q3, threshold: 10, tip: '<strong>Upgrade your water heater</strong> — A heat pump water heater uses 70% less energy than electric resistance. Federal $600 tax credit applies.' },
+    { val: q5, threshold: 8, tip: '<strong>Add window film or cellular shades</strong> — Blocks 50–79% of heat gain through windows for $1–3/sqft, saving $100+/year on AC.' },
+  ];
+
+  const relevantTips = tips.concat(
+    scores.filter(s => s.val >= s.threshold).map(s => s.tip)
+  ).slice(0, 3);
+
+  if (relevantTips.length === 0) {
+    relevantTips.push('Your home scores well across all categories. Consider an energy audit to find any remaining hidden savings.');
+  }
+
+  const tipsHTML = relevantTips.map((t, i) => `
+    <div class="score-tip-item">
+      <div class="score-tip-num">#${i+1}</div>
+      <div class="score-tip-text">${t}</div>
+    </div>`).join('');
+
+  // SVG ring
+  const circ = 2 * Math.PI * 42;
+  const offset = circ - (score / 10) * circ;
+
+  document.getElementById('sc-results').innerHTML = `
+    <div class="score-display">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" width="110" height="110" viewBox="0 0 110 110">
+          <circle class="score-ring-bg" cx="55" cy="55" r="42"/>
+          <circle class="score-ring-fill" cx="55" cy="55" r="42"
+            stroke="${gradeData.color}"
+            stroke-dasharray="${circ}"
+            stroke-dashoffset="${offset}"/>
+        </svg>
+        <div class="score-number" style="color:${gradeData.color}">${score.toFixed(1)}</div>
+      </div>
+      <div class="score-grade" style="color:${gradeData.color}">${gradeData.grade} Efficiency</div>
+      <div class="score-desc">${gradeData.desc}</div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Your top savings opportunities</div>
+    <div class="score-tips">${tipsHTML}</div>
+  `;
+}
+
+// ── FAQ ──
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
